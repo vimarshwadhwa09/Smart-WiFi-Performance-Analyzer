@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart WiFi Performance Analyzer</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  {% if not local_mode %}<div class="banner" style="padding:12px 20px;background:#fff3cd;color:#664d03;text-align:center;font:14px Arial">This public page is a preview with <b>sample data</b>. For live measurements from your own Wi-Fi adapter, <a href="/download-agent">download the Windows app</a>, run <code>start_agent.bat</code>, and open http://127.0.0.1:8765.</div>{% endif %}
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand"><span class="brand-mark">W</span><div><strong>WiFi Insight</strong><small>Network analyzer</small></div></div>
+      <div class="nav-label">MONITORING</div>
+      <a class="nav-item active" href="#"><span>▦</span> Overview</a>
+      <div class="sidebar-note"><strong>Live monitoring</strong><p>Measurements are collected from this computer's active network connection.</p></div>
+      <div class="sidebar-bottom">Smart WiFi Performance Analyzer<br><span>Student project</span></div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div><p class="eyebrow">NETWORK OVERVIEW</p><h1>WiFi Performance</h1><p class="subheading">Monitor your connection and identify performance issues.</p></div>
+        <div class="top-actions"><span class="live-dot"></span><span id="statusText">Ready to monitor</span><button id="refreshBtn" class="primary-btn">Refresh metrics</button></div>
+      </header>
+
+      <section class="network-strip">
+        <div><span class="muted">CONNECTED NETWORK</span><strong id="ssid">Loading...</strong></div>
+        <div><span class="muted">LOCAL IP ADDRESS</span><strong id="localIp">--</strong></div>
+        <div><span class="muted">WI-FI CHANNEL</span><strong id="channel">--</strong></div>
+        <div><span class="muted">LAST UPDATED</span><strong id="updated">--</strong></div>
+      </section>
+
+      <section class="metric-grid">
+        <article class="metric-card"><div class="metric-top"><span>Signal strength</span><span class="metric-icon">◉</span></div><div class="metric-value"><span id="signal">--</span><small>%</small></div><div class="progress"><div id="signalBar"></div></div><p class="metric-foot">Received Wi-Fi signal level</p></article>
+        <article class="metric-card"><div class="metric-top"><span>Latency</span><span class="metric-icon">◷</span></div><div class="metric-value"><span id="latency">--</span><small>ms</small></div><p class="metric-foot">Average ping to 8.8.8.8</p></article>
+        <article class="metric-card"><div class="metric-top"><span>Packet loss</span><span class="metric-icon">⌁</span></div><div class="metric-value"><span id="loss">--</span><small>%</small></div><p class="metric-foot">Lost ping packets</p></article>
+        <article class="metric-card score-card"><div class="metric-top"><span>Network health score</span><span class="metric-icon">✦</span></div><div class="metric-value"><span id="score">--</span><small>/100</small></div><p id="scoreLabel" class="metric-foot">Calculated from available measurements</p></article>
+      </section>
+
+      <section class="content-grid">
+        <article class="panel chart-panel"><div class="panel-heading"><div><h2>Performance history</h2><p>Recent signal and latency measurements</p></div><span class="chart-tag">LIVE DATA</span></div><div class="chart-wrap"><canvas id="historyChart"></canvas></div></article>
+        <article class="panel speed-panel"><div class="panel-heading"><div><h2>Internet speed test</h2><p>Run a test when required</p></div></div><div class="speed-results"><div><span>DOWNLOAD</span><strong id="download">-- <small>Mbps</small></strong></div><div><span>UPLOAD</span><strong id="upload">-- <small>Mbps</small></strong></div></div><button id="speedBtn" class="secondary-btn">Run speed test</button><p id="speedMessage" class="small-note">Speed tests use internet data and may take several seconds.</p></article>
+      </section>
+
+      <section class="panel recommendations"><div class="panel-heading"><div><h2>Smart recommendations</h2><p>Suggestions based on the latest measurements</p></div><span class="recommend-icon">✧</span></div><ul id="recommendations"><li>Refresh metrics to generate recommendations.</li></ul></section>
+      <footer>Smart WiFi Performance Analyzer <span>Measurements are estimates and depend on your device, router and internet provider.</span></footer>
+    </main>
+  </div>
+  <script>window.LOCAL_MODE = {{ "true" if local_mode else "false" }};</script>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
